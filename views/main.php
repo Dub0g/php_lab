@@ -1,12 +1,4 @@
-    <aside class="left-menu">
-        <nav>
-            <ul>
-                <li><a href="index.php">Головна</a></li>
-                <li><a href="#">Про сайт</a></li>
-            </ul>
-        </nav>
-    </aside>
-
+<main>
     <div class="content">
             <h2>Ласкаво просимо до LapStore!</h2>
             <p>У нас ви знайдете найкращі ноутбуки за вигідними цінами. Ми пропонуємо широкий вибір моделей від провідних виробників, щоб задовольнити всі ваші потреби.</p>
@@ -17,24 +9,24 @@
                 <h3>Наші популярні ноутбуки:</h3>
                 <div class="product-list">
                     <div class="product-item">
-                        <img src="laptop_a.webp" alt="Ноутбук A">
+                        <img src="img/laptop_a.webp" alt="Ноутбук A">
                         <h4>Ноутбук A</h4>
                         <p>Потужний процесор, 16GB RAM, 512GB SSD</p>
                         <p>Ціна: $999</p>
                     </div>
                     <div class="product-item">
-                        <img src="laptop_a.webp" alt="Ноутбук A">
+                        <img src="img/laptop_a.webp" alt="Ноутбук B">
                         <h4>Ноутбук B</h4>
                         <p>Легкий та портативний, 8GB RAM, 256GB SSD</p>
                         <p>Ціна: $699</p>
                     </div>
                     <div class="product-item">
-                        <img src="laptop_a.webp" alt="Ноутбук A">
+                        <img src="img/laptop_a.webp" alt="Ноутбук C">
                         <h4>Ноутбук C</h4>
                         <p>Геймерський ноутбук, 32GB RAM, 1TB SSD</p>
                         <p>Ціна: $1499</p>
                     </div>
                 </div>
             </section>
-
         </div>
+</main>
