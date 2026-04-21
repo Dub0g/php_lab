@@ -1,3 +1,36 @@
+/* =========================================
+   ІМПОРТ ШРИФТІВ
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* =========================================
+   CSS ЗМІННІ
+   ========================================= */
+:root {
+    --bg: #f0f2f5;
+    --surface: #ffffff;
+    --surface-2: #f8f9fb;
+    --border: #e4e8ef;
+    --text-primary: #0f1117;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-light: #eff6ff;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --header-bg: #0f1117;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+    --radius: 14px;
+    --radius-sm: 8px;
+}
+
+/* =========================================
+   БАЗОВІ НАЛАШТУВАННЯ
+   ========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -5,85 +38,493 @@
 }
 
 body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-primary);
+    background: var(--bg);
     display: grid;
     grid-template-rows: auto 1fr auto;
-    grid-template-columns: 250px 1fr;
+    grid-template-columns: 240px 1fr;
     min-height: 100vh;
 }
 
+/* =========================================
+   HEADER
+   ========================================= */
 header {
     grid-column: 1 / -1;
     grid-row: 1;
-    background-color: #1d1d1d;
+    background: var(--header-bg);
     color: #fff;
-    padding: 20px;
+    padding: 18px 32px;
     text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
+header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+/* =========================================
+   ЛІВЕ МЕНЮ
+   ========================================= */
 .left-menu {
     grid-column: 1;
     grid-row: 2;
-    width: 250px;
-    background-color: #f5f5f5;
-    padding: 20px;
-    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    width: 240px;
+    background: var(--surface);
+    padding: 28px 16px;
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 58px;
+    height: calc(100vh - 58px);
+    overflow-y: auto;
 }
 
+.left-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.left-menu ul li a {
+    display: block;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+.left-menu ul li a:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.left-menu .user-info {
+    margin: 20px 0 8px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+/* =========================================
+   ОСНОВНА ЧАСТИНА
+   ========================================= */
 main {
     grid-column: 2;
     grid-row: 2;
-    padding: 20px;
-    background-color: #fff;
+    padding: 32px 36px;
+    background: var(--bg);
+    min-height: calc(100vh - 58px - 48px);
 }
 
+/* =========================================
+   FOOTER
+   ========================================= */
 footer {
     grid-column: 1 / -1;
     grid-row: 3;
-    background-color: #1d1d1d;
-    color: #fff;
-    padding: 10px;
+    background: var(--header-bg);
+    color: rgba(255,255,255,0.5);
+    padding: 14px;
     text-align: center;
-    width: 100%;
+    font-size: 0.82rem;
+}
+
+/* =========================================
+   ТИПОГРАФІКА
+   ========================================= */
+h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+}
+
+h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
 }
 
 p {
     margin-bottom: 15px;
-    line-height: 1.0;
+    line-height: 1.65;
+    color: var(--text-secondary);
 }
 
-.product-item{
-    border: 1px solid #ddd;
-    border-radius: 16px;
-    padding: 15px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    background-color: #1d1d1d;
-    color: #fff;
-    width: 380px;
-    
+/* =========================================
+   КОНТЕЙНЕР
+   ========================================= */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   КАРТКИ (загальні)
+   ========================================= */
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 28px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+}
+
+/* =========================================
+   ФОРМИ
+   ========================================= */
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text-primary);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =========================================
+   КНОПКИ
+   ========================================= */
+.btn {
+    padding: 9px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.87rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.btn-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.btn-warning:hover {
+    background: #fde68a;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: var(--danger);
+    border: 1px solid #fecaca;
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--border);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   СІТКА НОУТБУКІВ — 3 В РЯДКУ
+   ========================================= */
+.laptop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.laptop-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.laptop-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+}
+
+.laptop-img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: var(--surface-2);
+    padding: 16px;
+    transition: transform 0.3s ease;
+}
+
+.laptop-card:hover .laptop-img {
+    transform: scale(1.04);
+}
+
+.laptop-info {
+    padding: 18px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+}
+
+.laptop-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.laptop-price {
+    font-size: 1.25rem;
+    color: var(--success);
+    font-weight: 700;
+    margin: 8px 0 4px;
+    font-family: 'Syne', sans-serif;
+}
+
+.laptop-badge-hidden {
+    display: inline-block;
+    background: #fee2e2;
+    color: var(--danger);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.laptop-actions {
+    margin-top: auto;
+    padding-top: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 14px;
+}
+
+/* =========================================
+   СТОРІНКА ДЕТАЛЕЙ НОУТБУКА
+   ========================================= */
+.details-wrapper {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 40px;
+    background: var(--surface);
+    padding: 36px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+
+.details-image {
+    position: sticky;
+    top: 90px;
+    align-self: start;
+}
+
+.details-image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    object-fit: contain;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 24px;
+    max-height: 380px;
+}
+
+.details-info h2 {
+    font-size: 2rem;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.details-price {
+    font-size: 2.2rem;
+    color: var(--success);
+    font-weight: 800;
+    margin-bottom: 20px;
+    font-family: 'Syne', sans-serif;
+}
+
+.details-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.details-meta span {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.details-description {
+    font-size: 0.97rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    padding: 20px;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.details-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   АДАПТИВНІСТЬ
+   ========================================= */
+@media (max-width: 1024px) {
+    .laptop-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    .left-menu {
+        display: none;
+    }
+
+    main {
+        grid-column: 1;
+        padding: 20px 16px;
+    }
+
+    .laptop-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-wrapper {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 24px;
+    }
+
+    .details-image {
+        position: static;
+    }
+}
+
+/* =========================================
+   СТАРІ КАРТКИ ТОВАРІВ (збережено)
+   ========================================= */
 .product-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 40px;
+    gap: 24px;
 }
 
-img {
+.product-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    background: var(--header-bg);
+    color: #fff;
     width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.product-item img {
+    width: 100%;
     height: auto;
     display: block;
     margin-bottom: 10px;
+    border-radius: var(--radius-sm);
 }
 
-footer {
-    background-color: #1d1d1d;
-    color: #fff;
-    padding: 10px;
-    text-align: center;
-    bottom: 0;
-    width: 100%;
+.form-error {
+    color: var(--danger);
+    font-size: 0.82rem;
+    margin-top: 5px;
+    display: block;
 }
